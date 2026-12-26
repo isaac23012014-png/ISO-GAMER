@@ -1,0 +1,16 @@
+name: Build ISO
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - run: apt-get update && apt-get install -y git sudo
+      - uses: actions/checkout@v4
+      - run: bash criar-iso-gamer.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso-gamer
+          path: iso-gamer/*.iso
